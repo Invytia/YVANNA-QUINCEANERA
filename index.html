@@ -13,6 +13,10 @@ body.locked{overflow:hidden}
 #intro{position:fixed;inset:0;z-index:100;background:#000;transition:opacity 1.2s,visibility 1.2s;cursor:pointer}
 #intro video{width:100%;height:100%;object-fit:cover}
 #intro.out{opacity:0;visibility:hidden}
+.corazon{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(55vw,240px);height:auto;filter:drop-shadow(0 0 25px rgba(242,106,15,.7));animation:latido 1.8s infinite}
+#idioma{position:fixed;right:12px;top:max(12px,env(safe-area-inset-top));z-index:110;display:flex;gap:2px;padding:4px;border:1px solid var(--oro);border-radius:40px;background:rgba(42,7,16,.85)}
+#idioma button{border:0;border-radius:40px;padding:8px 14px;background:transparent;color:var(--crema);font:700 13px 'Cinzel Decorative',serif;cursor:pointer}
+#idioma button[aria-pressed="true"]{background:var(--naranja);color:#fff}
 .tap,.skip{position:absolute;left:50%;transform:translateX(-50%);bottom:8%;font:700 16px 'Cinzel Decorative',serif;color:var(--crema);background:rgba(42,7,16,.75);border:1px solid var(--oro);border-radius:40px;padding:14px 26px;white-space:nowrap;cursor:pointer}
 .tap{animation:latido 1.8s infinite}.skip{display:none;font-size:12px;bottom:4%}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
@@ -57,59 +61,64 @@ input,select,textarea{width:100%;margin-top:12px;padding:14px;border-radius:12px
 <body class="locked">
 <audio id="song" src="assets/song.mp3" loop preload="auto"></audio>
 <div id="intro">
-  <video id="video" src="assets/entrada.mp4" playsinline preload="auto"></video>
-  <button class="tap" id="tap">Toca para abrir</button>
-  <button class="skip" id="skip">Saltar video</button>
+  <video id="video" src="assets/entrada.mp4" muted playsinline preload="auto"></video>
+  <img class="corazon" id="corazon" src="assets/corazon.png" alt="">
+  <button class="tap" id="tap" data-i18n="tap">Toca para abrir</button>
+  <button class="skip" id="skip" data-i18n="skip">Saltar video</button>
+</div>
+<div id="idioma" role="group" aria-label="Idioma / Language">
+  <button type="button" data-lang="es" aria-pressed="true">ES</button>
+  <button type="button" data-lang="en" aria-pressed="false">EN</button>
 </div>
 <canvas id="fx" aria-hidden="true"></canvas>
 <button id="music" aria-label="Pausar o reproducir música">♫</button>
 
 <main>
 <header class="hero">
-  <p class="xv">Mis XV Años</p>
+  <p class="xv" data-i18n="misxv">Mis XV Años</p>
   <h1 id="nombre" aria-label="Yvanna">Yvanna</h1>
   <p class="xv" id="fechaHero"></p>
 </header>
 <div class="papel"></div>
 
-<section><p class="frase rv">“Con la bendición de Dios y el amor que mis padres me han dado, me siento feliz de llegar a este momento de mi vida, el día que dejaré atrás mi infancia y comenzaré un nuevo viaje”</p></section>
+<section><p class="frase rv" data-i18n="frase">“Con la bendición de Dios y el amor que mis padres me han dado, me siento feliz de llegar a este momento de mi vida, el día que dejaré atrás mi infancia y comenzaré un nuevo viaje”</p></section>
 
 <section><div class="card">
-  <h2 class="rv z">Mis padres</h2>
+  <h2 class="rv z" data-i18n="padres">Mis padres</h2>
   <p class="nombre rv l">Jose Palafox<br>&amp;<br>Leticia Ortiz</p>
-  <h2 class="rv z">Mis padrinos</h2>
+  <h2 class="rv z" data-i18n="padrinos">Mis padrinos</h2>
   <p class="nombre rv d">David &amp; Isaura Menjivar</p>
 </div></section>
 
 <section><img class="foto rv z" src="assets/2.jpg" alt="Yvanna"></section>
 
 <section>
-  <h2 class="rv">Aparta la fecha</h2>
+  <h2 class="rv" data-i18n="aparta">Aparta la fecha</h2>
   <p class="rv" id="mes"></p>
   <div class="grid g7 rv z" id="cal"></div>
   <div class="grid g4 rv" id="cuenta"></div>
-  <a class="btn rv" id="agendar" target="_blank" rel="noopener">Agendar evento</a>
+  <a class="btn rv" id="agendar" target="_blank" rel="noopener" data-i18n="agendar">Agendar evento</a>
 </section>
 <div class="papel r"></div>
 
 <section>
-  <h2 class="rv">Recepción</h2>
+  <h2 class="rv" data-i18n="recepcion">Recepción</h2>
   <p class="nombre rv l">Majestic Banquet</p>
   <p class="rv d">4175 Inland Empire Blvd, Ontario, CA 91764</p>
-  <iframe class="rv z" height="300" loading="lazy" title="Mapa de Majestic Banquet" src="https://www.google.com/maps?q=Majestic+Banquet,+4175+Inland+Empire+Blvd,+Ontario,+CA+91764&output=embed"></iframe>
-  <a class="btn rv" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Majestic+Banquet+4175+Inland+Empire+Blvd+Ontario+CA+91764">Ver en Google Maps</a>
+  <iframe id="gmap" class="rv z" height="300" loading="lazy" title="Mapa de Majestic Banquet" src="https://www.google.com/maps?q=Majestic+Banquet,+4175+Inland+Empire+Blvd,+Ontario,+CA+91764&output=embed"></iframe>
+  <a class="btn rv" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Majestic+Banquet+4175+Inland+Empire+Blvd+Ontario+CA+91764" data-i18n="mapa">Ver en Google Maps</a>
 </section>
 
 <section><img class="foto rv l" src="assets/3.jpg" alt="Yvanna"></section>
 
 <section>
-  <h2 class="rv">Código de vestimenta</h2>
-  <p class="rv">Con cariño les pedimos evitar estos colores, reservados para la quinceañera y su corte.</p>
+  <h2 class="rv" data-i18n="vestimenta">Código de vestimenta</h2>
+  <p class="rv" data-i18n="colores">Con cariño les pedimos evitar estos colores, reservados para la quinceañera y su corte.</p>
   <div class="colores rv z">
-    <div><i style="background:#f26a0f"></i>Anaranjado</div>
-    <div><i style="background:#c1121f"></i>Rojo</div>
-    <div><i style="background:#d4a937"></i>Dorado</div>
-    <div><i style="background:#ead7ae"></i>Champagne</div>
+    <div><i style="background:#f26a0f"></i><span data-i18n="naranja">Anaranjado</span></div>
+    <div><i style="background:#c1121f"></i><span data-i18n="rojo">Rojo</span></div>
+    <div><i style="background:#d4a937"></i><span data-i18n="dorado">Dorado</span></div>
+    <div><i style="background:#ead7ae"></i><span data-i18n="champagne">Champagne</span></div>
   </div>
 </section>
 
@@ -117,37 +126,37 @@ input,select,textarea{width:100%;margin-top:12px;padding:14px;border-radius:12px
 <div class="papel"></div>
 
 <section>
-  <h2 class="rv">Nuestra playlist</h2>
-  <p class="rv">Agrega las canciones que quieres bailar.</p>
+  <h2 class="rv" data-i18n="playlist">Nuestra playlist</h2>
+  <p class="rv" data-i18n="canciones">Agrega las canciones que quieres bailar.</p>
   <iframe class="rv z" height="352" loading="lazy" title="Playlist de Spotify" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" src="https://open.spotify.com/embed/playlist/5MKn4s41oxmRyklFAm0b7B?utm_source=generator&si=39a82b2cd06843f3"></iframe>
-  <a class="btn rv" target="_blank" rel="noopener" href="https://open.spotify.com/playlist/5MKn4s41oxmRyklFAm0b7B?si=6406ea68e0ef4486&pt=e6fc5a0047dbc078d13f5acdab51ac41">Agregar canciones</a>
+  <a class="btn rv" target="_blank" rel="noopener" href="https://open.spotify.com/playlist/5MKn4s41oxmRyklFAm0b7B?si=6406ea68e0ef4486&pt=e6fc5a0047dbc078d13f5acdab51ac41" data-i18n="agregar">Agregar canciones</a>
 </section>
 
 <section>
-  <h2 class="rv">Galería en vivo</h2>
-  <p class="rv">Comparte tus fotos y videos de la fiesta en nuestro álbum.</p>
-  <a class="btn rv" target="_blank" rel="noopener" href="https://drive.google.com/drive/folders/1VWaqYOEhmQG9LsG8CxAkSplPus_wy2De?usp=sharing">Subir mis fotos</a>
+  <h2 class="rv" data-i18n="galeria">Galería en vivo</h2>
+  <p class="rv" data-i18n="comparte">Comparte tus fotos y videos de la fiesta en nuestro álbum.</p>
+  <a class="btn rv" target="_blank" rel="noopener" href="https://drive.google.com/drive/folders/1VWaqYOEhmQG9LsG8CxAkSplPus_wy2De?usp=sharing" data-i18n="subir">Subir mis fotos</a>
 </section>
 
 <section>
-  <div id="boleto" class="rv z"><h2>Pase VIP</h2><p id="invitado">Invitado especial</p><div id="pases"></div><p>Pases asignados. Muestra esta pantalla al llegar.</p></div>
-  <h2 class="rv">Confirma tu asistencia</h2>
+  <div id="boleto" class="rv z"><h2 data-i18n="pase">Pase VIP</h2><p id="invitado" data-i18n="invitado">Invitado especial</p><div id="pases"></div><p data-i18n="asignados">Pases asignados. Muestra esta pantalla al llegar.</p></div>
+  <h2 class="rv" data-i18n="confirma">Confirma tu asistencia</h2>
   <div class="rv">
-    <input id="rname" placeholder="Tu nombre y apellido">
-    <select id="rstatus"><option value="">¿Nos acompañarás?</option><option value="si">Con gusto asistiré</option><option value="no">No me será posible asistir</option></select>
+    <input id="rname" data-ph="rname" placeholder="Tu nombre y apellido">
+    <select id="rstatus"><option value="" data-i18n="nos">¿Nos acompañarás?</option><option value="si" data-i18n="si">Con gusto asistiré</option><option value="no" data-i18n="no">No me será posible asistir</option></select>
     <select id="rnum" hidden></select>
-    <button class="btn" id="rsvp">Confirmar por WhatsApp</button>
+    <button class="btn" id="rsvp" data-i18n="rsvp">Confirmar por WhatsApp</button>
   </div>
   <p id="aviso" role="status"></p>
-  <h2 class="rv" style="margin-top:44px">Muro de los deseos</h2>
+  <h2 class="rv" style="margin-top:44px" data-i18n="muro">Muro de los deseos</h2>
   <div class="rv">
-    <input id="wname" placeholder="De parte de...">
-    <textarea id="wmsg" rows="3" placeholder="Deja un mensaje para Yvanna"></textarea>
-    <button class="btn" id="wish">Enviar mensaje</button>
+    <input id="wname" data-ph="wname" placeholder="De parte de...">
+    <textarea id="wmsg" data-ph="wmsg" rows="3" placeholder="Deja un mensaje para Yvanna"></textarea>
+    <button class="btn" id="wish" data-i18n="wish">Enviar mensaje</button>
   </div>
 </section>
 
-<section><img class="foto rv z" src="assets/5.jpg" alt="Yvanna"><h2 class="rv">¡Te espero!</h2></section>
+<section><img class="foto rv z" src="assets/5.jpg" alt="Yvanna"><h2 class="rv" data-i18n="espero">¡Te espero!</h2></section>
 </main>
 
 <script>
@@ -160,22 +169,66 @@ const INVITADOS = {
   // "1": { nombre: "Familia Ejemplo", pases: 4 },
 };
 
+/* ===== TEXTOS EN LOS DOS IDIOMAS ===== */
+const T = {
+  es: {
+    titulo: 'Mis XV Años - Yvanna', tap: 'Toca para abrir', skip: 'Saltar video', musica: 'Pausar o reproducir música',
+    misxv: 'Mis XV Años',
+    frase: '“Con la bendición de Dios y el amor que mis padres me han dado, me siento feliz de llegar a este momento de mi vida, el día que dejaré atrás mi infancia y comenzaré un nuevo viaje”',
+    padres: 'Mis padres', padrinos: 'Mis padrinos',
+    aparta: 'Aparta la fecha', agendar: 'Agendar evento', semana: 'DLMMJVS', unidades: ['Días','Horas','Min','Seg'], evento: 'XV Años de Yvanna',
+    recepcion: 'Recepción', mapa: 'Ver en Google Maps', tituloMapa: 'Mapa de Majestic Banquet',
+    vestimenta: 'Código de vestimenta', colores: 'Con cariño les pedimos evitar estos colores, reservados para la quinceañera y su corte.',
+    naranja: 'Anaranjado', rojo: 'Rojo', dorado: 'Dorado', champagne: 'Champagne',
+    playlist: 'Nuestra playlist', canciones: 'Agrega las canciones que quieres bailar.', agregar: 'Agregar canciones',
+    galeria: 'Galería en vivo', comparte: 'Comparte tus fotos y videos de la fiesta en nuestro álbum.', subir: 'Subir mis fotos',
+    pase: 'Pase VIP', invitado: 'Invitado especial', asignados: 'Pases asignados. Muestra esta pantalla al llegar.',
+    confirma: 'Confirma tu asistencia', rname: 'Tu nombre y apellido', nos: '¿Nos acompañarás?', si: 'Con gusto asistiré', no: 'No me será posible asistir',
+    cuantas: '¿Cuántas personas asisten?', rsvp: 'Confirmar por WhatsApp', falta: 'Completa tu nombre, respuesta y número de personas.',
+    muro: 'Muro de los deseos', wname: 'De parte de...', wmsg: 'Deja un mensaje para Yvanna', wfalta: 'Escribe tu nombre y tu mensaje', wish: 'Enviar mensaje',
+    espero: '¡Te espero!',
+    waSi: (n, g) => `¡Hola! Soy ${n}. Confirmo mi asistencia a los XV años de Yvanna. Personas: ${g}.`,
+    waNo: n => `¡Hola! Soy ${n}. No me será posible asistir a los XV años de Yvanna. Gracias por la invitación.`,
+    waDeseo: (n, w) => `Hola Yvanna, soy ${n}. ${w}`
+  },
+  en: {
+    titulo: "Yvanna's Quinceañera", tap: 'Tap to open', skip: 'Skip video', musica: 'Play or pause music',
+    misxv: 'My Quinceañera',
+    frase: '“With God’s blessing and the love my parents have given me, I am so happy to reach this moment in my life: the day I leave my childhood behind and begin a new journey.”',
+    padres: 'My Parents', padrinos: 'My Godparents',
+    aparta: 'Save the Date', agendar: 'Add to Calendar', semana: 'SMTWTFS', unidades: ['Days','Hours','Min','Sec'], evento: "Yvanna's Quinceañera",
+    recepcion: 'Reception', mapa: 'Open in Google Maps', tituloMapa: 'Map to Majestic Banquet',
+    vestimenta: 'Dress Code', colores: 'We kindly ask that you avoid wearing these colors, as they are reserved for the quinceañera and her court.',
+    naranja: 'Orange', rojo: 'Red', dorado: 'Gold', champagne: 'Champagne',
+    playlist: 'Party Playlist', canciones: 'Add the songs you want to dance to.', agregar: 'Add Songs',
+    galeria: 'Live Gallery', comparte: 'Share your photos and videos from the party in our album.', subir: 'Upload My Photos',
+    pase: 'VIP Pass', invitado: 'Special Guest', asignados: 'Seats reserved for you. Please show this screen when you arrive.',
+    confirma: 'RSVP', rname: 'Your first and last name', nos: 'Will you join us?', si: 'Joyfully accept', no: 'Regretfully decline',
+    cuantas: 'How many will attend?', rsvp: 'RSVP on WhatsApp', falta: 'Please enter your name, your answer, and the number of guests.',
+    muro: 'Wishing Wall', wname: 'From...', wmsg: 'Leave a message for Yvanna', wfalta: 'Please write your name and your message', wish: 'Send Message',
+    espero: "Can't wait to see you!",
+    waSi: (n, g) => `Hi! This is ${n}. I'm happy to confirm that I'll be at Yvanna's Quinceañera. Number of guests: ${g}.`,
+    waNo: n => `Hi! This is ${n}. Unfortunately, I won't be able to make it to Yvanna's Quinceañera. Thank you so much for the invitation.`,
+    waDeseo: (n, w) => `Hi Yvanna, this is ${n}. ${w}`
+  }
+};
+let lang = 'es';
+
 /* Fecha, calendario y cuenta atrás */
 const [y, m, d] = FECHA, fecha = new Date(y, m - 1, d);
-const fmt = o => fecha.toLocaleDateString('es-US', o);
-$('fechaHero').textContent = fmt({day:'numeric', month:'long', year:'numeric'});
-$('mes').textContent = fmt({month:'long', year:'numeric'});
-let c = [...'DLMMJVS'].map(x => `<b>${x}</b>`).join('') + '<span></span>'.repeat(new Date(y, m-1, 1).getDay());
-for (let i = 1; i <= new Date(y, m, 0).getDate(); i++) c += `<span class="${i===d?'dia':''}">${i}</span>`;
-$('cal').innerHTML = c;
+const fmt = o => fecha.toLocaleDateString(lang === 'en' ? 'en-US' : 'es-US', o);
+function calendario() {
+  let c = [...T[lang].semana].map(x => `<b>${x}</b>`).join('') + '<span></span>'.repeat(new Date(y, m-1, 1).getDay());
+  for (let i = 1; i <= new Date(y, m, 0).getDate(); i++) c += `<span class="${i===d?'dia':''}">${i}</span>`;
+  $('cal').innerHTML = c;
+}
 const ymd = f => `${f.getFullYear()}${String(f.getMonth()+1).padStart(2,'0')}${String(f.getDate()).padStart(2,'0')}`;
-$('agendar').href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('XV Años de Yvanna')}&dates=${ymd(fecha)}/${ymd(new Date(y, m-1, d+1))}&location=${encodeURIComponent('Majestic Banquet, 4175 Inland Empire Blvd, Ontario, CA 91764')}`;
 function cuenta() {
   const s = Math.max(0, Math.floor((fecha - Date.now()) / 1000));
-  $('cuenta').innerHTML = [[s/86400,'Días'],[s/3600%24,'Horas'],[s/60%60,'Min'],[s%60,'Seg']]
-    .map(([v,t]) => `<div><b>${Math.floor(v)}</b>${t}</div>`).join('');
+  $('cuenta').innerHTML = [s/86400, s/3600%24, s/60%60, s%60]
+    .map((v,i) => `<div><b>${Math.floor(v)}</b>${T[lang].unidades[i]}</div>`).join('');
 }
-cuenta(); setInterval(cuenta, 1000);
+setInterval(cuenta, 1000);
 
 /* Nombre letra por letra */
 $('nombre').innerHTML = [...'Yvanna'].map((l,i) => `<span aria-hidden="true" style="animation-delay:${i*.18}s,${1+i*.18}s">${l}</span>`).join('');
@@ -193,12 +246,14 @@ function entrar() {
 }
 intro.onclick = () => {
   if (empezado) return; empezado = true;
-  $('tap').hidden = true; $('skip').style.display = 'block';
+  $('tap').hidden = true; $('corazon').hidden = true; $('skip').style.display = 'block';
+  video.muted = true;                               // el video va en silencio
   song.muted = true; song.play().catch(() => {});   // desbloquea el audio en iPhone
   video.play().catch(entrar);
 };
 $('skip').onclick = e => { e.stopPropagation(); entrar(); };
 video.onended = video.onerror = entrar;
+$('corazon').onerror = e => e.target.hidden = true;
 $('music').onclick = () => { song.muted = false; song.paused ? song.play() : song.pause(); };
 
 /* Aparición al hacer scroll */
@@ -235,21 +290,47 @@ const q = new URLSearchParams(location.search), inv = INVITADOS[q.get('id')];
 const asignados = inv ? inv.pases : parseInt(q.get('p') || q.get('pases'));
 const max = asignados > 0 ? asignados : 10;
 if (asignados > 0) { $('boleto').style.display = 'block'; $('pases').textContent = asignados; }
-if (inv) { $('invitado').textContent = $('rname').value = inv.nombre; $('rname').readOnly = true; }
-$('rnum').innerHTML = '<option value="">¿Cuántas personas asisten?</option>' + Array.from({length:max}, (_,i) => `<option>${i+1}</option>`).join('');
+if (inv) { $('invitado').removeAttribute('data-i18n'); $('invitado').textContent = $('rname').value = inv.nombre; $('rname').readOnly = true; }
+$('rnum').innerHTML = '<option value=""></option>' + Array.from({length:max}, (_,i) => `<option>${i+1}</option>`).join('');
 $('rstatus').onchange = e => $('rnum').hidden = e.target.value !== 'si';
 const enviar = t => window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`, '_blank');
 $('rsvp').onclick = () => {
   const n = $('rname').value.trim(), s = $('rstatus').value, g = $('rnum').value;
-  if (!n || !s || (s === 'si' && !g)) { $('aviso').textContent = 'Completa tu nombre, respuesta y número de personas.'; return; }
+  if (!n || !s || (s === 'si' && !g)) { $('aviso').textContent = T[lang].falta; return; }
   $('aviso').textContent = '';
-  enviar(s === 'si' ? `¡Hola! Soy ${n}. Confirmo mi asistencia a los XV años de Yvanna. Personas: ${g}.` : `¡Hola! Soy ${n}. No me será posible asistir a los XV años de Yvanna. Gracias por la invitación.`);
+  enviar(s === 'si' ? T[lang].waSi(n, g) : T[lang].waNo(n));
 };
 $('wish').onclick = () => {
   const n = $('wname').value.trim(), w = $('wmsg').value.trim();
-  if (n && w) enviar(`Hola Yvanna, soy ${n}. ${w}`);
-  else $('wmsg').placeholder = 'Escribe tu nombre y tu mensaje';
+  if (n && w) enviar(T[lang].waDeseo(n, w));
+  else $('wmsg').placeholder = T[lang].wfalta;
 };
+
+/* ===== CAMBIO DE IDIOMA ===== */
+function cambiarIdioma(nuevo) {
+  lang = nuevo === 'en' ? 'en' : 'es';
+  const t = T[lang];
+  document.documentElement.lang = lang;
+  document.title = t.titulo;
+  document.querySelectorAll('[data-i18n]').forEach(e => e.textContent = t[e.dataset.i18n]);
+  document.querySelectorAll('[data-ph]').forEach(e => e.placeholder = t[e.dataset.ph]);
+  document.querySelectorAll('#idioma button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
+  $('rnum').options[0].textContent = t.cuantas;
+  if ($('aviso').textContent) $('aviso').textContent = t.falta;
+  $('music').setAttribute('aria-label', t.musica);
+  $('fechaHero').textContent = fmt({day:'numeric', month:'long', year:'numeric'});
+  $('mes').textContent = fmt({month:'long', year:'numeric'});
+  calendario(); cuenta();
+  $('agendar').href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(t.evento)}&dates=${ymd(fecha)}/${ymd(new Date(y, m-1, d+1))}&location=${encodeURIComponent('Majestic Banquet, 4175 Inland Empire Blvd, Ontario, CA 91764')}`;
+  $('gmap').title = t.tituloMapa;
+  const mapa = new URL($('gmap').src);
+  if (mapa.searchParams.get('hl') !== lang) { mapa.searchParams.set('hl', lang); $('gmap').src = mapa.href; }
+  try { localStorage.setItem('idioma', lang); } catch (e) {}
+}
+document.querySelectorAll('#idioma button').forEach(b => b.onclick = () => cambiarIdioma(b.dataset.lang));
+let guardado;
+try { guardado = localStorage.getItem('idioma'); } catch (e) {}
+cambiarIdioma(q.get('lang') || guardado || 'es');
 </script>
 </body>
 </html>
