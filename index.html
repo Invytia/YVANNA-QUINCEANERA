@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mis XV Años - Yvanna</title>
+<link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--noche:#2a0710;--rojo:#a3121f;--naranja:#f26a0f;--oro:#f4c15d;--crema:#fff1d6}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--noche);color:var(--crema);font:500 20px/1.5 'Cormorant Garamond',serif;text-align:center;overflow-x:hidden}
+body.locked{overflow:hidden}
+#intro{position:fixed;inset:0;z-index:100;background:#000;transition:opacity 1.2s,visibility 1.2s;cursor:pointer}
+#intro video{width:100%;height:100%;object-fit:cover}
+#intro.out{opacity:0;visibility:hidden}
+.tap,.skip{position:absolute;left:50%;transform:translateX(-50%);bottom:8%;font:700 16px 'Cinzel Decorative',serif;color:var(--crema);background:rgba(42,7,16,.75);border:1px solid var(--oro);border-radius:40px;padding:14px 26px;white-space:nowrap;cursor:pointer}
+.tap{animation:latido 1.8s infinite}.skip{display:none;font-size:12px;bottom:4%}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+#music{position:fixed;right:18px;bottom:18px;z-index:60;width:50px;height:50px;border-radius:50%;border:2px solid var(--crema);background:var(--naranja);color:#fff;font-size:22px;cursor:pointer}
+.hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:40px 16px 60px;background:linear-gradient(transparent 40%,var(--noche) 96%),url('assets/1.jpg') center top/cover}
+h1,h2{font-weight:400;font-family:'Berkshire Swash',cursive;line-height:1.15}
+h1{font-size:clamp(68px,22vw,150px);filter:drop-shadow(0 4px 12px #000)}
+h1 span{display:inline-block;opacity:0;background:linear-gradient(100deg,var(--naranja) 30%,#fff6c9 50%,var(--naranja) 70%) 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .02em}
+.go h1 span{animation:letra .9s forwards,brillo 4s linear infinite}
+h2{font-size:42px;color:var(--oro);text-shadow:0 0 18px rgba(242,106,15,.7);margin-bottom:14px}
+.xv{font:700 24px 'Cinzel Decorative',serif;text-shadow:0 2px 8px #000}
+section{padding:54px 20px;max-width:620px;margin:auto;position:relative}
+.papel{height:42px;background:conic-gradient(from 150deg at 50% 100%,transparent 0 0),radial-gradient(circle at 50% 0,var(--c) 68%,transparent 70%) 0 0/48px 42px;--c:var(--naranja);filter:drop-shadow(0 3px 4px #0006);transform-origin:top;animation:mecer 4s ease-in-out infinite alternate}
+.papel.r{--c:var(--rojo)}
+.rv{opacity:0;transform:translateY(50px);filter:blur(8px);transition:1.1s cubic-bezier(.2,.9,.3,1)}
+.rv.z{transform:scale(.7)}.rv.l{transform:translateX(-70px)}.rv.d{transform:translateX(70px)}
+.rv.in{opacity:1;transform:none;filter:none}
+.frase{font-style:italic;font-size:25px}
+.nombre{font:700 30px 'Cormorant Garamond',serif;margin-bottom:22px}
+.card{border:2px solid var(--oro);border-radius:180px 180px 16px 16px;padding:70px 20px 36px;background:linear-gradient(#5c0c18,#3a0812);box-shadow:0 0 35px rgba(242,106,15,.35),inset 0 0 0 6px #2a0710,inset 0 0 0 7px var(--naranja)}
+.foto{display:block;width:100%;height:auto;max-width:520px;margin:10px auto;border:3px solid var(--oro);border-radius:14px;box-shadow:0 0 30px rgba(242,106,15,.5)}
+.grid{display:grid;gap:6px}.g7{grid-template-columns:repeat(7,1fr);max-width:340px;margin:auto}
+.g7 b{color:var(--naranja)}.g7 .dia{background:var(--rojo);border-radius:50%;box-shadow:0 0 18px var(--naranja);animation:latido 1.6s infinite;font-weight:700}
+.g4{grid-template-columns:repeat(4,1fr);margin:24px 0}
+.g4 div{border:1px solid var(--oro);border-radius:40px 40px 10px 10px;padding:14px 2px;font-size:14px;background:#5c0c18}
+.g4 b{display:block;font-size:34px;color:var(--oro)}
+.btn{display:inline-block;margin:14px 5px 0;padding:14px 26px;border:0;border-radius:40px;background:linear-gradient(100deg,var(--rojo),var(--naranja),var(--rojo)) 0/200%;color:#fff;font:700 14px 'Cinzel Decorative',serif;text-decoration:none;cursor:pointer;box-shadow:0 6px 20px rgba(242,106,15,.45);animation:brillo 5s linear infinite}
+iframe{width:100%;border:0;border-radius:14px;margin-top:16px}
+.colores{display:flex;justify-content:center;gap:18px;margin-top:18px;font-size:16px;flex-wrap:wrap}
+.colores i{display:block;width:52px;height:52px;border-radius:50%;margin:0 auto 6px;border:2px solid #fff8}
+input,select,textarea{width:100%;margin-top:12px;padding:14px;border-radius:12px;border:1px solid var(--oro);background:var(--crema);color:var(--noche);font:500 18px 'Cormorant Garamond',serif;text-align:center}
+#boleto{display:none;margin-bottom:40px;border:3px dashed var(--oro);border-radius:18px;padding:24px;background:var(--rojo)}
+#pases{font:700 70px 'Cinzel Decorative',serif;color:var(--oro)}
+#aviso{color:var(--oro);min-height:30px;margin-top:8px}
+@keyframes letra{from{opacity:0;transform:translateY(60px) rotate(20deg) scale(.3)}to{opacity:1;transform:none}}
+@keyframes brillo{to{background-position:-300% 0}}
+@keyframes latido{50%{scale:1.07}}
+@keyframes mecer{from{transform:skewX(-4deg)}to{transform:skewX(4deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,h1 span{opacity:1;transform:none;filter:none}#fx{display:none}}
+</style>
+</head>
+<body class="locked">
+<audio id="song" src="assets/song.mp3" loop preload="auto"></audio>
+<div id="intro">
+  <video id="video" src="assets/entrada.mp4" playsinline preload="auto"></video>
+  <button class="tap" id="tap">Toca para abrir</button>
+  <button class="skip" id="skip">Saltar video</button>
+</div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<button id="music" aria-label="Pausar o reproducir música">♫</button>
+
+<main>
+<header class="hero">
+  <p class="xv">Mis XV Años</p>
+  <h1 id="nombre" aria-label="Yvanna">Yvanna</h1>
+  <p class="xv" id="fechaHero"></p>
+</header>
+<div class="papel"></div>
+
+<section><p class="frase rv">“Con la bendición de Dios y el amor que mis padres me han dado, me siento feliz de llegar a este momento de mi vida, el día que dejaré atrás mi infancia y comenzaré un nuevo viaje”</p></section>
+
+<section><div class="card">
+  <h2 class="rv z">Mis padres</h2>
+  <p class="nombre rv l">Jose Palafox<br>&amp;<br>Leticia Ortiz</p>
+  <h2 class="rv z">Mis padrinos</h2>
+  <p class="nombre rv d">David &amp; Isaura Menjivar</p>
+</div></section>
+
+<section><img class="foto rv z" src="assets/2.jpg" alt="Yvanna"></section>
+
+<section>
+  <h2 class="rv">Aparta la fecha</h2>
+  <p class="rv" id="mes"></p>
+  <div class="grid g7 rv z" id="cal"></div>
+  <div class="grid g4 rv" id="cuenta"></div>
+  <a class="btn rv" id="agendar" target="_blank" rel="noopener">Agendar evento</a>
+</section>
+<div class="papel r"></div>
+
+<section>
+  <h2 class="rv">Recepción</h2>
+  <p class="nombre rv l">Majestic Banquet</p>
+  <p class="rv d">4175 Inland Empire Blvd, Ontario, CA 91764</p>
+  <iframe class="rv z" height="300" loading="lazy" title="Mapa de Majestic Banquet" src="https://www.google.com/maps?q=Majestic+Banquet,+4175+Inland+Empire+Blvd,+Ontario,+CA+91764&output=embed"></iframe>
+  <a class="btn rv" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Majestic+Banquet+4175+Inland+Empire+Blvd+Ontario+CA+91764">Ver en Google Maps</a>
+</section>
+
+<section><img class="foto rv l" src="assets/3.jpg" alt="Yvanna"></section>
+
+<section>
+  <h2 class="rv">Código de vestimenta</h2>
+  <p class="rv">Con cariño les pedimos evitar estos colores, reservados para la quinceañera y su corte.</p>
+  <div class="colores rv z">
+    <div><i style="background:#f26a0f"></i>Anaranjado</div>
+    <div><i style="background:#c1121f"></i>Rojo</div>
+    <div><i style="background:#d4a937"></i>Dorado</div>
+    <div><i style="background:#ead7ae"></i>Champagne</div>
+  </div>
+</section>
+
+<section><img class="foto rv d" src="assets/4.jpg" alt="Yvanna"></section>
+<div class="papel"></div>
+
+<section>
+  <h2 class="rv">Nuestra playlist</h2>
+  <p class="rv">Agrega las canciones que quieres bailar.</p>
+  <iframe class="rv z" height="352" loading="lazy" title="Playlist de Spotify" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" src="https://open.spotify.com/embed/playlist/5MKn4s41oxmRyklFAm0b7B?utm_source=generator&si=39a82b2cd06843f3"></iframe>
+  <a class="btn rv" target="_blank" rel="noopener" href="https://open.spotify.com/playlist/5MKn4s41oxmRyklFAm0b7B?si=6406ea68e0ef4486&pt=e6fc5a0047dbc078d13f5acdab51ac41">Agregar canciones</a>
+</section>
+
+<section>
+  <h2 class="rv">Galería en vivo</h2>
+  <p class="rv">Comparte tus fotos y videos de la fiesta en nuestro álbum.</p>
+  <a class="btn rv" target="_blank" rel="noopener" href="https://drive.google.com/drive/folders/1VWaqYOEhmQG9LsG8CxAkSplPus_wy2De?usp=sharing">Subir mis fotos</a>
+</section>
+
+<section>
+  <div id="boleto" class="rv z"><h2>Pase VIP</h2><p id="invitado">Invitado especial</p><div id="pases"></div><p>Pases asignados. Muestra esta pantalla al llegar.</p></div>
+  <h2 class="rv">Confirma tu asistencia</h2>
+  <div class="rv">
+    <input id="rname" placeholder="Tu nombre y apellido">
+    <select id="rstatus"><option value="">¿Nos acompañarás?</option><option value="si">Con gusto asistiré</option><option value="no">No me será posible asistir</option></select>
+    <select id="rnum" hidden></select>
+    <button class="btn" id="rsvp">Confirmar por WhatsApp</button>
+  </div>
+  <p id="aviso" role="status"></p>
+  <h2 class="rv" style="margin-top:44px">Muro de los deseos</h2>
+  <div class="rv">
+    <input id="wname" placeholder="De parte de...">
+    <textarea id="wmsg" rows="3" placeholder="Deja un mensaje para Yvanna"></textarea>
+    <button class="btn" id="wish">Enviar mensaje</button>
+  </div>
+</section>
+
+<section><img class="foto rv z" src="assets/5.jpg" alt="Yvanna"><h2 class="rv">¡Te espero!</h2></section>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+
+/* ===== CONFIGURACIÓN ===== */
+const FECHA = [2027, 10, 2];          // año, mes, día
+const WHATSAPP = "16268335358";
+const INVITADOS = {
+  // "1": { nombre: "Familia Ejemplo", pases: 4 },
+};
+
+/* Fecha, calendario y cuenta atrás */
+const [y, m, d] = FECHA, fecha = new Date(y, m - 1, d);
+const fmt = o => fecha.toLocaleDateString('es-US', o);
+$('fechaHero').textContent = fmt({day:'numeric', month:'long', year:'numeric'});
+$('mes').textContent = fmt({month:'long', year:'numeric'});
+let c = [...'DLMMJVS'].map(x => `<b>${x}</b>`).join('') + '<span></span>'.repeat(new Date(y, m-1, 1).getDay());
+for (let i = 1; i <= new Date(y, m, 0).getDate(); i++) c += `<span class="${i===d?'dia':''}">${i}</span>`;
+$('cal').innerHTML = c;
+const ymd = f => `${f.getFullYear()}${String(f.getMonth()+1).padStart(2,'0')}${String(f.getDate()).padStart(2,'0')}`;
+$('agendar').href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('XV Años de Yvanna')}&dates=${ymd(fecha)}/${ymd(new Date(y, m-1, d+1))}&location=${encodeURIComponent('Majestic Banquet, 4175 Inland Empire Blvd, Ontario, CA 91764')}`;
+function cuenta() {
+  const s = Math.max(0, Math.floor((fecha - Date.now()) / 1000));
+  $('cuenta').innerHTML = [[s/86400,'Días'],[s/3600%24,'Horas'],[s/60%60,'Min'],[s%60,'Seg']]
+    .map(([v,t]) => `<div><b>${Math.floor(v)}</b>${t}</div>`).join('');
+}
+cuenta(); setInterval(cuenta, 1000);
+
+/* Nombre letra por letra */
+$('nombre').innerHTML = [...'Yvanna'].map((l,i) => `<span aria-hidden="true" style="animation-delay:${i*.18}s,${1+i*.18}s">${l}</span>`).join('');
+
+/* Video de entrada y música */
+const video = $('video'), song = $('song'), intro = $('intro');
+let abierto = false, empezado = false;
+function entrar() {
+  if (abierto) return; abierto = true;
+  video.pause(); intro.classList.add('out');
+  document.body.classList.remove('locked'); document.body.classList.add('go');
+  song.currentTime = 0; song.muted = false; song.play().catch(() => {});
+  estallido();
+  document.querySelectorAll('.rv').forEach(e => io.observe(e));
+}
+intro.onclick = () => {
+  if (empezado) return; empezado = true;
+  $('tap').hidden = true; $('skip').style.display = 'block';
+  song.muted = true; song.play().catch(() => {});   // desbloquea el audio en iPhone
+  video.play().catch(entrar);
+};
+$('skip').onclick = e => { e.stopPropagation(); entrar(); };
+video.onended = video.onerror = entrar;
+$('music').onclick = () => { song.muted = false; song.paused ? song.play() : song.pause(); };
+
+/* Aparición al hacer scroll */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+}), {threshold: .15});
+
+/* Pétalos, chispas y estallido */
+const cv = $('fx'), x = cv.getContext('2d');
+const size = () => { cv.width = innerWidth; cv.height = innerHeight; };
+size(); addEventListener('resize', size);
+const azar = (a,b) => a + Math.random()*(b-a);
+const nueva = chispa => ({chispa, x:azar(0,innerWidth), y:azar(-innerHeight,innerHeight), r:chispa?azar(1,3):azar(4,9), vx:azar(-.4,.4), vy:chispa?azar(-.5,-.1):azar(.5,1.4), a:azar(0,6), c:chispa?'#ffe29a':Math.random()<.6?'#ff8a1f':'#d91e2e'});
+let p = Array.from({length:55}, (_,i) => nueva(i%2));
+function estallido() {
+  for (let i = 0; i < 120; i++) p.push({...nueva(i%2), x:innerWidth/2, y:innerHeight/2, vx:azar(-7,7), vy:azar(-9,5), vida:azar(60,130)});
+}
+(function pinta() {
+  x.clearRect(0, 0, cv.width, cv.height);
+  p = p.filter(o => o.vida === undefined || --o.vida > 0);
+  for (const o of p) {
+    o.x += o.vx + Math.sin(o.a += .03)*.4; o.y += o.vy;
+    if (o.vida !== undefined) { o.vy += .08; o.vx *= .98; }
+    else if (o.y > cv.height+20 || o.y < -innerHeight) o.y = o.chispa ? cv.height : -10;
+    x.globalAlpha = o.chispa ? .4 + .6*Math.abs(Math.sin(o.a*2)) : .8;
+    x.fillStyle = o.c; x.shadowColor = o.c; x.shadowBlur = o.chispa ? 12 : 0;
+    x.beginPath(); x.ellipse(o.x, o.y, o.r, o.chispa ? o.r : o.r*.55, o.a, 0, 7); x.fill();
+  }
+  requestAnimationFrame(pinta);
+})();
+
+/* Pases y RSVP */
+const q = new URLSearchParams(location.search), inv = INVITADOS[q.get('id')];
+const asignados = inv ? inv.pases : parseInt(q.get('p') || q.get('pases'));
+const max = asignados > 0 ? asignados : 10;
+if (asignados > 0) { $('boleto').style.display = 'block'; $('pases').textContent = asignados; }
+if (inv) { $('invitado').textContent = $('rname').value = inv.nombre; $('rname').readOnly = true; }
+$('rnum').innerHTML = '<option value="">¿Cuántas personas asisten?</option>' + Array.from({length:max}, (_,i) => `<option>${i+1}</option>`).join('');
+$('rstatus').onchange = e => $('rnum').hidden = e.target.value !== 'si';
+const enviar = t => window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`, '_blank');
+$('rsvp').onclick = () => {
+  const n = $('rname').value.trim(), s = $('rstatus').value, g = $('rnum').value;
+  if (!n || !s || (s === 'si' && !g)) { $('aviso').textContent = 'Completa tu nombre, respuesta y número de personas.'; return; }
+  $('aviso').textContent = '';
+  enviar(s === 'si' ? `¡Hola! Soy ${n}. Confirmo mi asistencia a los XV años de Yvanna. Personas: ${g}.` : `¡Hola! Soy ${n}. No me será posible asistir a los XV años de Yvanna. Gracias por la invitación.`);
+};
+$('wish').onclick = () => {
+  const n = $('wname').value.trim(), w = $('wmsg').value.trim();
+  if (n && w) enviar(`Hola Yvanna, soy ${n}. ${w}`);
+  else $('wmsg').placeholder = 'Escribe tu nombre y tu mensaje';
+};
+</script>
+</body>
+</html>
